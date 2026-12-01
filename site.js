@@ -23,6 +23,17 @@ function photoButton(file, name) {
   return button;
 }
 
+function orderLink(name, price) {
+  const link = document.createElement('a');
+  link.className = 'order';
+  link.textContent = 'WhatsApp ilə sifariş';
+  const details = price === null ? '' : ' Qiymət: ' + price + ' AZN.';
+  const message = 'Salam! Hazel kataloqundan “' + name + '” qutusunu sifariş etmək istəyirəm.' + details;
+  link.href = 'https://wa.me/994551042251?text=' + encodeURIComponent(message);
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
 function render() {
   const query = search.value.trim().toLocaleLowerCase('az');
   const visible = products.filter(({name, price}) =>
@@ -47,6 +58,7 @@ function render() {
       dimensions.textContent = size.replaceAll(' x ', ' × ') + ' sm';
       card.append(dimensions);
     }
+    card.append(orderLink(name, price));
     return card;
   }));
   status.textContent = visible.length ? '' : 'Məhsul tapılmadı.';
@@ -61,8 +73,11 @@ const names = ['Xüsusi kolleksiya','Səkkizguşəli qutu','Xüsusi kolleksiya',
 names.forEach((name,index) => {
   const card = document.createElement('article');
   card.className = 'special';
-  card.append(photoButton('collection-' + (29 + index) + '.webp', name));
+  card.append(photoButton('collection-' + (29 + index) + '.webp', name),orderLink(name + ' (kataloq səhifəsi ' + (29 + index) + ')',null));
   document.querySelector('#special').append(card);
 });
 render();
+
+
+const orderStyle = document.createElement('style'); orderStyle.textContent = '.order{display:inline-block;margin-top:auto;padding:9px 12px;color:#234635;border:1px solid #a9b9a9;text-decoration:none;font-size:13px;border-radius:4px}.order:hover,.order:focus-visible{background:#234635;color:white}.special .order{margin-top:8px}'; document.head.append(orderStyle);
 

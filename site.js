@@ -38,9 +38,9 @@ function render() {
   const query = search.value.trim().toLocaleLowerCase('az');
   const visible = products.filter(({name, price}) =>
     name.toLocaleLowerCase('az').includes(query) && (!priced.checked || price !== null));
-  grid.replaceChildren(...visible.map(({name, image, price, size}) => {
+  grid.replaceChildren(...visible.map(({name, image, price, size, wide}) => {
     const card = document.createElement('article');
-    card.className = 'card';
+    card.className = wide ? 'card single-view' : 'card';
     const title = document.createElement('h3');
     title.textContent = name;
     card.append(photoButton(image, name), title);
@@ -80,4 +80,5 @@ render();
 
 
 const orderStyle = document.createElement('style'); orderStyle.textContent = '.order{display:inline-block;margin-top:auto;padding:9px 12px;color:#234635;border:1px solid #a9b9a9;text-decoration:none;font-size:13px;border-radius:4px}.order:hover,.order:focus-visible{background:#234635;color:white}.special .order{margin-top:8px}'; document.head.append(orderStyle);
+
 
